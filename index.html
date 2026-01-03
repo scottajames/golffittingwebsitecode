@@ -3,168 +3,604 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>GolfTechnician — Golf Studio • Dartford</title>
+  <title>GolfTechnician — Precision Golf Fittings & Repairs • Dartford</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <meta name="description" content="GolfTechnician — precision golf fittings, simulator hire, repairs and restorations in Dartford." />
+  <meta name="description" content="GolfTechnician — precision golf fittings, laser grip installations, shaft replacements, loft & lie alterations in Dartford. Ping, True Temper, Golf Pride certified." />
+  
+  <!-- Open Graph for better social sharing -->
+  <meta property="og:title" content="GolfTechnician — Precision Golf Fittings & Repairs • Dartford">
+  <meta property="og:description" content="AI-powered fittings, laser precision regripping, certified shaft services. Save money on second-hand clubs with our unbiased fitting service.">
+  <meta property="og:type" content="website">
 
   <style>
+    :root {
+      --primary-color: #10b981;
+      --primary-dark: #059669;
+    }
+    
     .hero-bg {
-      background: radial-gradient(circle at top left, rgba(16,185,129,.15), rgba(15,23,42,0.9));
+      background: radial-gradient(circle at top left, rgba(16,185,129,.15), rgba(15,23,42,0.9)),
+                  linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(30,41,59,0.9) 100%);
     }
     .glass {
       backdrop-filter: blur(12px);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
+    
+    /* Smooth scrolling for anchor links */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Mobile menu animation */
+    .mobile-menu {
+      transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    }
+    
+    /* Hover effects */
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.2);
+    }
+    
+    /* Form focus styles */
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      ring: 2px solid #10b981;
+      border-color: #10b981;
+    }
+    
+    /* Fade in animation */
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Laser beam animation */
+    .laser-beam {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .laser-beam::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #10b981, transparent);
+      animation: laserMove 2s infinite;
+    }
+    
+    @keyframes laserMove {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    
+    /* Certification badge */
+    .cert-badge {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    /* Price beat guarantee */
+    .price-beat {
+      position: relative;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      border-left: 4px solid #10b981;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+    
+    /* AI tech background */
+    .ai-bg {
+      background: linear-gradient(135deg, 
+        rgba(16, 185, 129, 0.1) 0%, 
+        rgba(59, 130, 246, 0.1) 50%, 
+        rgba(16, 185, 129, 0.1) 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
   </style>
 </head>
 <body class="antialiased bg-slate-950 text-slate-100">
 
   <!-- Header -->
-  <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-40 border-b border-slate-700">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div>
-        <div class="font-extrabold text-lg text-green-400">GolfTechnician</div>
-        <div class="text-xs text-slate-400">Golf Studio • Dartford</div>
+  <header class="bg-slate-900/90 backdrop-blur sticky top-0 z-50 border-b border-slate-700">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="bg-green-500 p-2 rounded-lg">
+          <i class="fas fa-golf-ball text-white"></i>
+        </div>
+        <div>
+          <div class="font-extrabold text-lg text-green-400">GolfTechnician</div>
+          <div class="text-xs text-slate-400">Precision Fittings & Repairs • Dartford</div>
+        </div>
       </div>
 
+      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-6 text-sm">
-        <a href="#home" class="hover:text-green-400 transition">Home</a>
-        <a href="#services" class="hover:text-green-400 transition">Services</a>
-        <a href="#studio" class="hover:text-green-400 transition">Studio Hire</a>
-        <a href="#contact" class="hover:text-green-400 transition">Contact</a>
-        <a href="mailto:9holegolfandaccessories@gmail.com" class="ml-2 bg-green-500 hover:bg-green-400 text-white px-4 py-2 rounded-lg shadow-lg transition">Book Now</a>
+        <a href="#home" class="hover:text-green-400 transition flex items-center gap-1">
+          <i class="fas fa-home text-xs"></i> Home
+        </a>
+        <a href="#services" class="hover:text-green-400 transition flex items-center gap-1">
+          <i class="fas fa-tools text-xs"></i> Services
+        </a>
+        <a href="#fittings" class="hover:text-green-400 transition flex items-center gap-1">
+          <i class="fas fa-ruler-combined text-xs"></i> AI Fittings
+        </a>
+        <a href="#contact" class="hover:text-green-400 transition flex items-center gap-1">
+          <i class="fas fa-envelope text-xs"></i> Contact
+        </a>
+        <a href="#contact" class="ml-2 bg-green-500 hover:bg-green-400 text-white px-4 py-2 rounded-lg shadow-lg transition flex items-center gap-2">
+          <i class="fas fa-calendar-alt"></i> Book Now
+        </a>
       </nav>
 
-      <button class="md:hidden p-2 rounded-md border border-slate-600 text-slate-200">☰</button>
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-md border border-slate-600 text-slate-200 hover:border-green-400 hover:text-green-400 transition">
+        <i class="fas fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu md:hidden fixed top-16 left-0 right-0 bg-slate-900 border-b border-slate-700 transform -translate-y-full opacity-0 z-40">
+      <div class="flex flex-col p-4 space-y-3">
+        <a href="#home" class="py-3 px-4 hover:bg-slate-800 rounded-lg transition flex items-center gap-3" onclick="closeMobileMenu()">
+          <i class="fas fa-home text-green-400"></i> Home
+        </a>
+        <a href="#services" class="py-3 px-4 hover:bg-slate-800 rounded-lg transition flex items-center gap-3" onclick="closeMobileMenu()">
+          <i class="fas fa-tools text-green-400"></i> Services
+        </a>
+        <a href="#fittings" class="py-3 px-4 hover:bg-slate-800 rounded-lg transition flex items-center gap-3" onclick="closeMobileMenu()">
+          <i class="fas fa-ruler-combined text-green-400"></i> AI Fittings
+        </a>
+        <a href="#contact" class="py-3 px-4 hover:bg-slate-800 rounded-lg transition flex items-center gap-3" onclick="closeMobileMenu()">
+          <i class="fas fa-envelope text-green-400"></i> Contact
+        </a>
+        <a href="#contact" class="mt-2 bg-green-500 hover:bg-green-400 text-white py-3 px-4 rounded-lg transition flex items-center justify-center gap-2" onclick="closeMobileMenu()">
+          <i class="fas fa-calendar-alt"></i> Book Now
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- Hero -->
-  <main id="home" class="hero-bg">
-    <section class="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
+  <main id="home" class="hero-bg fade-in">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16 grid md:grid-cols-2 gap-8 md:gap-10 items-center">
       <div class="space-y-6">
-        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight text-green-400 drop-shadow-lg">Precision golf services in Dartford</h1>
-        <p class="text-slate-300 max-w-xl">
-          Custom club fittings, simulator hire, repairs and full restoration — everything you need to play better golf.
-          Expert technicians, pro-grade equipment, and a futuristic studio environment.
+        <!-- Certification Badges -->
+        <div class="flex flex-wrap gap-2">
+          <span class="cert-badge">
+            <i class="fas fa-award"></i> Ping Certified
+          </span>
+          <span class="cert-badge">
+            <i class="fas fa-award"></i> True Temper
+          </span>
+          <span class="cert-badge">
+            <i class="fas fa-award"></i> Golf Pride
+          </span>
+        </div>
+        
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
+          <span class="text-green-400 drop-shadow-lg">Unbiased</span>
+          <span class="text-slate-100"> Golf Fittings & Repairs</span>
+        </h1>
+        
+        <p class="text-slate-300 max-w-xl text-lg">
+          Get professionally fitted without brand bias. Our AI-powered fitting technology lets you buy second-hand clubs confidently, saving you £1000+ on new sets. We're not affiliated with any manufacturers—we work for you.
         </p>
 
         <div class="flex flex-wrap gap-3">
-          <a href="#contact" class="inline-block bg-green-500 hover:bg-green-400 text-white px-5 py-3 rounded-lg shadow-lg transition">Book Your Session</a>
-          <a href="#services" class="inline-block text-slate-200 px-4 py-3 rounded-lg border border-slate-600 hover:border-green-400 hover:text-green-400 transition">View Services</a>
+          <a href="#contact" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-400 text-white px-5 py-3 rounded-lg shadow-lg transition hover:shadow-green-500/25">
+            <i class="fas fa-calendar-check"></i> Book Your Fitting
+          </a>
+          <a href="#services" class="inline-flex items-center gap-2 text-slate-200 px-4 py-3 rounded-lg border border-slate-600 hover:border-green-400 hover:text-green-400 transition">
+            <i class="fas fa-arrow-down"></i> View Services
+          </a>
+        </div>
+        
+        <div class="flex flex-wrap gap-4 pt-4">
+          <div class="flex items-center gap-2">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span class="text-sm text-slate-300">Save £1000+ on clubs</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span class="text-sm text-slate-300">AI-powered fittings</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span class="text-sm text-slate-300">Beat any local price</span>
+          </div>
         </div>
       </div>
 
-      <div class="glass rounded-2xl overflow-hidden shadow-lg p-6">
-        <div class="text-xs text-slate-400">Simulator bay</div>
-        <h3 class="text-2xl font-semibold text-green-300">State-of-the-art golf simulator</h3>
-        <p class="mt-2 text-slate-300">Play famous courses, train your swing, or host a private session with friends.</p>
-        <div class="mt-4">
-          <a href="#studio" class="inline-block border border-slate-600 hover:border-green-400 hover:text-green-400 px-4 py-2 rounded-lg transition">Hire the Studio</a>
+      <div class="glass rounded-2xl overflow-hidden shadow-lg p-6 service-card ai-bg">
+        <div class="flex justify-between items-start">
+          <div>
+            <div class="text-xs text-slate-400 flex items-center gap-1">
+              <i class="fas fa-robot"></i> AI Technology
+            </div>
+            <h3 class="text-2xl font-semibold text-green-300 mt-1">State-of-the-Art AI Fittings</h3>
+            <p class="mt-3 text-slate-300">Machine learning technology that analyzes your swing to recommend perfect shafts & flex. Get your exact specs to buy second-hand clubs with confidence.</p>
+          </div>
+          <div class="text-3xl text-green-400">
+            <i class="fas fa-microchip"></i>
+          </div>
+        </div>
+        
+        <div class="mt-6 pt-4 border-t border-slate-700/50">
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-300">🤖 AI Analysis</span>
+            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-300">📊 Shaft Recommendations</span>
+            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-300">💰 Save £1000+</span>
+          </div>
+          <a href="#fittings" class="inline-flex items-center gap-2 border border-slate-600 hover:border-green-400 hover:text-green-400 px-4 py-2 rounded-lg transition group">
+            Learn About AI Fittings
+            <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Fittings Section -->
+    <section id="fittings" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16 ai-bg rounded-2xl m-4">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl md:text-4xl font-bold text-green-400">AI-Powered Golf Fittings</h2>
+        <p class="text-slate-300 mt-2 max-w-3xl mx-auto">Why pay £1000+ for new clubs when you can buy second-hand? Our unbiased AI fitting gives you the exact specs you need.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-2xl font-bold text-green-300 mb-4">How It Works</h3>
+          <ul class="space-y-4 text-slate-300">
+            <li class="flex items-start gap-3">
+              <div class="bg-green-500 p-2 rounded-lg mt-1">
+                <i class="fas fa-robot text-white"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-100">AI Swing Analysis</h4>
+                <p class="text-sm">Our machine learning technology analyzes your swing to recommend perfect shafts and flex.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="bg-green-500 p-2 rounded-lg mt-1">
+                <i class="fas fa-ruler-combined text-white"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-100">Complete Spec Sheet</h4>
+                <p class="text-sm">Get your exact grip size, shaft length, lie angle, and flex specifications.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="bg-green-500 p-2 rounded-lg mt-1">
+                <i class="fas fa-search text-white"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-100">Shop Second-Hand Confidently</h4>
+                <p class="text-sm">With your spec sheet, you can confidently buy used clubs knowing they'll fit you perfectly.</p>
+              </div>
+            </li>
+          </ul>
+          
+          <div class="mt-8 p-4 bg-slate-800/50 rounded-lg border border-green-500/20">
+            <div class="flex items-center gap-2 text-green-400">
+              <i class="fas fa-handshake"></i>
+              <span class="font-bold">No Brand Bias</span>
+            </div>
+            <p class="text-slate-300 text-sm mt-1">We're not affiliated with any manufacturers. We recommend what's best for YOU, not what's best for our sales targets.</p>
+          </div>
+        </div>
+        
+        <div class="space-y-6">
+          <div class="glass rounded-xl p-5">
+            <h4 class="font-semibold text-green-300 text-lg mb-2">What You Get</h4>
+            <ul class="space-y-2 text-slate-300">
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Golf Pride grip fitting & sizing</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Correct shaft length & lie angle</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-green-400"></i>
+                <span>AI-recommended shaft & flex</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Complete specification report</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fas fa-check text-green-400"></i>
+                <span>Lifetime spec updates</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="bg-gradient-to-r from-green-900/30 to-slate-800/30 rounded-xl p-5 border border-green-500/20">
+            <div class="text-4xl font-bold text-green-400 mb-2">Save £1000+</div>
+            <p class="text-slate-300 text-sm">Average savings when buying second-hand clubs with our fitting vs. brand new fitted sets</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Services -->
-    <section id="services" class="max-w-6xl mx-auto px-6 py-16">
-      <h2 class="text-3xl font-bold text-green-400">Our Services</h2>
-      <p class="text-slate-400 mt-2">Everything from quick regrips to full club rebuilds — carried out by experienced technicians.</p>
+    <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl md:text-4xl font-bold text-green-400">Precision Services</h2>
+        <p class="text-slate-400 mt-2 max-w-2xl mx-auto">Certified expertise with laser precision. We beat any local price—guaranteed.</p>
+      </div>
 
       <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <article class="glass rounded-xl p-5 hover:shadow-green-500/30 hover:scale-105 transition">
-          <h4 class="font-semibold text-green-300">Golf Fittings</h4>
-          <p class="text-sm text-slate-300 mt-2">Custom fittings to match your swing and game from a Ping certified fitter.</p>
-          <div class="mt-4"><a href="#contact" class="text-green-400 underline">Enquire Now</a></div>
+        <!-- Laser Regripping -->
+        <article class="glass rounded-xl p-5 service-card transition duration-300 laser-beam">
+          <div class="text-green-400 text-2xl mb-3">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <h4 class="font-semibold text-green-300 text-lg">Laser Precision Regripping</h4>
+          <p class="text-sm text-slate-300 mt-2">Professional grip installation using laser alignment for perfect positioning every time. Golf Pride fitting tools ensure perfect grip size.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <a href="#contact" class="text-green-400 hover:text-green-300 underline flex items-center gap-1">
+              Get Quote <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+            <span class="text-xs text-slate-500">From £8/grip</span>
+          </div>
+          <div class="mt-3 price-beat p-2 rounded text-xs text-slate-300">
+            <i class="fas fa-trophy text-green-400 mr-1"></i> We beat any local price!
+          </div>
         </article>
 
-        <article class="glass rounded-xl p-5 hover:shadow-green-500/30 hover:scale-105 transition">
-          <h4 class="font-semibold text-green-300">Golf Simulator Hire</h4>
-          <p class="text-sm text-slate-300 mt-2">Hourly hire for practice, lessons or social rounds.</p>
-          <div class="mt-4"><a href="#contact" class="text-green-400 underline">Enquire Now</a></div>
+        <!-- Shaft Services -->
+        <article class="glass rounded-xl p-5 service-card transition duration-300">
+          <div class="text-green-400 text-2xl mb-3">
+            <i class="fas fa-exchange-alt"></i>
+          </div>
+          <h4 class="font-semibold text-green-300 text-lg">Shaft Replacement & Repair</h4>
+          <p class="text-sm text-slate-300 mt-2">Expert shaft pulling, replacement, and repair for both graphite and steel shafts. True Temper certified technicians.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <a href="#contact" class="text-green-400 hover:text-green-300 underline flex items-center gap-1">
+              Get Quote <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+            <span class="text-xs text-slate-500">From £25</span>
+          </div>
+          <div class="mt-3 price-beat p-2 rounded text-xs text-slate-300">
+            <i class="fas fa-trophy text-green-400 mr-1"></i> We beat any local price!
+          </div>
         </article>
 
-        <article class="glass rounded-xl p-5 hover:shadow-green-500/30 hover:scale-105 transition">
-          <h4 class="font-semibold text-green-300">Club Repairs</h4>
-          <p class="text-sm text-slate-300 mt-2">Regrips, shaft pulls, shaft changes and general repairs.</p>
-          <div class="mt-4"><a href="#contact" class="text-green-400 underline">Enquire Now</a></div>
+        <!-- Loft & Lie -->
+        <article class="glass rounded-xl p-5 service-card transition duration-300">
+          <div class="text-green-400 text-2xl mb-3">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <h4 class="font-semibold text-green-300 text-lg">Loft & Lie Alterations</h4>
+          <p class="text-sm text-slate-300 mt-2">Precision adjustments to optimize your club performance. Digital measuring ensures accuracy to 0.1°.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <a href="#contact" class="text-green-400 hover:text-green-300 underline flex items-center gap-1">
+              Get Quote <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+            <span class="text-xs text-slate-500">£6/club</span>
+          </div>
+          <div class="mt-3 price-beat p-2 rounded text-xs text-slate-300">
+            <i class="fas fa-trophy text-green-400 mr-1"></i> We beat any local price!
+          </div>
         </article>
 
-        <article class="glass rounded-xl p-5 hover:shadow-green-500/30 hover:scale-105 transition">
-          <h4 class="font-semibold text-green-300">Loft & Lie Alterations</h4>
-          <p class="text-sm text-slate-300 mt-2">Fine adjustments to get your clubs performing.</p>
-          <div class="mt-4"><a href="#contact" class="text-green-400 underline">Enquire Now</a></div>
+        <!-- Club Length -->
+        <article class="glass rounded-xl p-5 service-card transition duration-300">
+          <div class="text-green-400 text-2xl mb-3">
+            <i class="fas fa-ruler-vertical"></i>
+          </div>
+          <h4 class="font-semibold text-green-300 text-lg">Club Length Adjustments</h4>
+          <p class="text-sm text-slate-300 mt-2">Lengthen or shorten clubs to match your perfect specifications. Includes swing weight correction.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <a href="#contact" class="text-green-400 hover:text-green-300 underline flex items-center gap-1">
+              Get Quote <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+            <span class="text-xs text-slate-500">From £12/club</span>
+          </div>
+          <div class="mt-3 price-beat p-2 rounded text-xs text-slate-300">
+            <i class="fas fa-trophy text-green-400 mr-1"></i> We beat any local price!
+          </div>
         </article>
 
-        <article class="glass rounded-xl p-5 hover:shadow-green-500/30 hover:scale-105 transition">
-          <h4 class="font-semibold text-green-300">Shaft Services</h4>
-          <p class="text-sm text-slate-300 mt-2">Lengthen, shorten, pull, change or pure your shafts.</p>
-          <div class="mt-4"><a href="#contact" class="text-green-400 underline">Enquire Now</a></div>
+        <!-- Laser Engraving -->
+        <article class="glass rounded-xl p-5 service-card transition duration-300 laser-beam">
+          <div class="text-green-400 text-2xl mb-3">
+            <i class="fas fa-etch-sketch"></i>
+          </div>
+          <h4 class="font-semibold text-green-300 text-lg">Laser Engraving & Restoration</h4>
+          <p class="text-sm text-slate-300 mt-2">Personalized laser engraving and club face restoration using precision laser technology.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <a href="#contact" class="text-green-400 hover:text-green-300 underline flex items-center gap-1">
+              Get Quote <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+            <span class="text-xs text-slate-500">From £15</span>
+          </div>
+          <div class="mt-3 price-beat p-2 rounded text-xs text-slate-300">
+            <i class="fas fa-trophy text-green-400 mr-1"></i> We beat any local price!
+          </div>
         </article>
 
-        <article class="glass rounded-xl p-5 hover:shadow-green-500/30 hover:scale-105 transition">
-          <h4 class="font-semibold text-green-300">Engraving & Restoration</h4>
-          <p class="text-sm text-slate-300 mt-2">Personal engravings and club face restorations.</p>
-          <div class="mt-4"><a href="#contact" class="text-green-400 underline">Enquire Now</a></div>
+        <!-- AI Fitting -->
+        <article class="glass rounded-xl p-5 service-card transition duration-300 ai-bg">
+          <div class="text-green-400 text-2xl mb-3">
+            <i class="fas fa-robot"></i>
+          </div>
+          <h4 class="font-semibold text-green-300 text-lg">AI Technology Fittings</h4>
+          <p class="text-sm text-slate-300 mt-2">Machine learning analysis for perfect shaft & flex recommendations. Get your complete spec sheet.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <a href="#fittings" class="text-green-400 hover:text-green-300 underline flex items-center gap-1">
+              Learn More <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+            <span class="text-xs text-slate-500">From £60</span>
+          </div>
+          <div class="mt-3 flex items-center gap-1 text-xs text-slate-300">
+            <i class="fas fa-save text-green-400"></i> Save £1000+ on clubs
+          </div>
         </article>
       </div>
-    </section>
-
-    <!-- Studio Hire -->
-    <section id="studio" class="bg-slate-900 border-t border-slate-800">
-      <div class="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
-        <div>
-          <h3 class="text-2xl font-bold text-green-400">Hire our Golf Simulator</h3>
-          <p class="mt-3 text-slate-300">Perfect for lessons, corporate events, or a fun round with friends. High-fidelity launch monitor, realistic ball flight and a wide selection of courses.</p>
-
-          <ul class="mt-4 space-y-2 text-slate-300">
-            <li>• Hourly hire with equipment provided</li>
-            <li>• Coaching sessions available on request</li>
-            <li>• Small groups & private bookings welcome</li>
-          </ul>
-
-          <div class="mt-6">
-            <a href="#contact" class="inline-block bg-green-500 hover:bg-green-400 text-white px-5 py-3 rounded-lg transition">Reserve Simulator</a>
+      
+      <!-- Certifications -->
+      <div class="mt-12 bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
+        <h3 class="text-xl font-bold text-green-400 text-center mb-4">Our Certifications</h3>
+        <div class="flex flex-wrap justify-center gap-4">
+          <div class="flex flex-col items-center p-4">
+            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-2">
+              <i class="fas fa-award text-2xl text-white"></i>
+            </div>
+            <span class="text-sm font-semibold text-slate-300">Ping Certified</span>
+          </div>
+          <div class="flex flex-col items-center p-4">
+            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-2">
+              <i class="fas fa-award text-2xl text-white"></i>
+            </div>
+            <span class="text-sm font-semibold text-slate-300">True Temper</span>
+          </div>
+          <div class="flex flex-col items-center p-4">
+            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-2">
+              <i class="fas fa-award text-2xl text-white"></i>
+            </div>
+            <span class="text-sm font-semibold text-slate-300">Golf Pride</span>
           </div>
         </div>
-
-        <div>
-          <div class="rounded-2xl overflow-hidden shadow-lg h-80 border border-slate-700">
-  <img src="simulator.png" alt="Golf Simulator" class="block w-full h-full object-cover" />
-</div>
-
-
+      </div>
+      
+      <div class="mt-8 text-center">
+        <div class="inline-flex items-center gap-2 bg-gradient-to-r from-green-900/50 to-slate-800/50 px-6 py-3 rounded-lg border border-green-500/30">
+          <i class="fas fa-gem text-green-400"></i>
+          <span class="text-slate-300">All services come with our <span class="text-green-400 font-bold">Price Beat Guarantee</span></span>
         </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="max-w-6xl mx-auto px-6 py-16">
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <div class="text-center max-w-2xl mx-auto">
-        <h3 class="text-2xl font-bold text-green-400">Contact & Bookings</h3>
+        <h3 class="text-2xl md:text-3xl font-bold text-green-400">Contact & Bookings</h3>
         <p class="mt-2 text-slate-300">
-          Send us a message or email directly to book fittings, studio hire or club services.
+          Send us a message or email directly to book fittings or services. We'll beat any local price!
         </p>
+
+        <div class="mt-8 grid md:grid-cols-3 gap-6 text-left">
+          <div class="glass rounded-xl p-5">
+            <div class="text-green-400 text-2xl mb-2">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h4 class="font-semibold text-slate-100">Email Us</h4>
+            <a href="mailto:9holegolfandaccessories@gmail.com" class="text-slate-300 hover:text-green-400 transition block mt-1">
+              9holegolfandaccessories@gmail.com
+            </a>
+          </div>
+          
+          <div class="glass rounded-xl p-5">
+            <div class="text-green-400 text-2xl mb-2">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h4 class="font-semibold text-slate-100">Opening Hours</h4>
+            <p class="text-slate-300 mt-1">Mon-Fri: 9am-6pm</p>
+            <p class="text-slate-300">Sat-Sun: 10am-4pm</p>
+          </div>
+          
+          <div class="glass rounded-xl p-5">
+            <div class="text-green-400 text-2xl mb-2">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h4 class="font-semibold text-slate-100">Location</h4>
+            <p class="text-slate-300 mt-1">Dartford, Kent</p>
+            <p class="text-sm text-slate-400">By appointment only</p>
+          </div>
+        </div>
 
         <div class="mt-8 flex justify-center">
           <div class="bg-white rounded-2xl p-6 shadow-sm w-full md:w-3/4 lg:w-2/3">
-            <form onsubmit="event.preventDefault(); window.location.href = `mailto:9holegolfandaccessories@gmail.com?subject=${encodeURIComponent('Booking: ' + (this.service.value || 'General')) + '&body=' + encodeURIComponent('Name: ' + this.name.value + '\\nEmail: ' + this.email.value + '\\nService: ' + this.service.value + '\\n\\nMessage:\\n' + this.message.value)}`;">
-              <div class="grid grid-cols-1 gap-3 text-black">
-                <input name="name" required class="border rounded-lg px-3 py-2" placeholder="Your name" />
-                <input name="email" type="email" required class="border rounded-lg px-3 py-2" placeholder="Your email" />
-                <select name="service" class="border rounded-lg px-3 py-2">
-                  <option>Golf Fitting</option>
-                  <option>Simulator Hire</option>
-                  <option>Club Repair</option>
-                  <option>Loft & Lie Alteration</option>
-                  <option>Other</option>
-                </select>
-                <textarea name="message" rows="5" class="border rounded-lg px-3 py-2" placeholder="Tell us more..."></textarea>
+            <form id="contactForm">
+              <div class="grid grid-cols-1 gap-4 text-black">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Your name *</label>
+                  <input name="name" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:border-green-500 focus:ring-2 focus:ring-green-200 transition" placeholder="John Smith" />
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Your email *</label>
+                  <input name="email" type="email" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:border-green-500 focus:ring-2 focus:ring-green-200 transition" placeholder="john@example.com" />
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Service interested in *</label>
+                  <select name="service" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:border-green-500 focus:ring-2 focus:ring-green-200 transition">
+                    <option value="">Select a service</option>
+                    <option>AI Technology Fitting</option>
+                    <option>Laser Precision Regripping</option>
+                    <option>Shaft Replacement/Repair</option>
+                    <option>Loft & Lie Alterations</option>
+                    <option>Club Length Adjustments</option>
+                    <option>Laser Engraving & Restoration</option>
+                    <option>Multiple Services</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Your message *</label>
+                  <textarea name="message" rows="5" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:border-green-500 focus:ring-2 focus:ring-green-200 transition" placeholder="Tell us more about what you need..."></textarea>
+                </div>
+                
+                <div class="flex items-center">
+                  <input type="checkbox" id="priceBeat" name="priceBeat" class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
+                  <label for="priceBeat" class="ml-2 block text-sm text-gray-700">
+                    I have a competing quote you can beat
+                  </label>
+                </div>
 
-                <div class="flex justify-center">
-                  <button type="submit" class="bg-green-600 text-white px-5 py-2 rounded-lg">Send Message</button>
+                <div class="flex justify-center pt-2">
+                  <button type="submit" id="submitBtn" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition flex items-center gap-2">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                  </button>
                 </div>
               </div>
             </form>
@@ -176,14 +612,153 @@
 
   <!-- Footer -->
   <footer class="border-t border-slate-800 mt-12 bg-slate-900">
-    <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between">
-      <div class="text-sm text-slate-400">© <span id="year"></span> GolfTechnician — Dartford</div>
-      <a href="mailto:9holegolfandaccessories@gmail.com" class="bg-green-500 hover:bg-green-400 text-white px-4 py-2 rounded-lg transition">Contact</a>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col md:flex-row items-center justify-between">
+        <div class="mb-4 md:mb-0">
+          <div class="font-extrabold text-lg text-green-400 mb-1">GolfTechnician</div>
+          <div class="text-sm text-slate-400">Precision Fittings & Repairs • Dartford</div>
+          <div class="text-xs text-slate-500 mt-1">Ping • True Temper • Golf Pride Certified</div>
+        </div>
+        
+        <div class="mb-4 md:mb-0">
+          <div class="flex flex-wrap gap-2 justify-center">
+            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-300">
+              <i class="fas fa-bullseye mr-1"></i> Laser Precision
+            </span>
+            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-300">
+              <i class="fas fa-robot mr-1"></i> AI Fittings
+            </span>
+            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-300">
+              <i class="fas fa-trophy mr-1"></i> Price Beat Guarantee
+            </span>
+          </div>
+        </div>
+        
+        <div class="flex items-center gap-4">
+          <a href="mailto:9holegolfandaccessories@gmail.com" class="bg-green-500 hover:bg-green-400 text-white px-4 py-2 rounded-lg transition flex items-center gap-2">
+            <i class="fas fa-envelope"></i> Email Us
+          </a>
+        </div>
+      </div>
+      
+      <div class="text-center text-sm text-slate-500 mt-6 pt-6 border-t border-slate-800">
+        © <span id="year"></span> GolfTechnician — Dartford. No brand affiliations. We work for you.
+      </div>
     </div>
   </footer>
 
   <script>
+    // Set current year in footer
     document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Mobile menu functionality
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let isMenuOpen = false;
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.style.transform = 'translateY(0)';
+        mobileMenu.style.opacity = '1';
+        mobileMenuBtn.innerHTML = '<i class="fas fa-times text-lg"></i>';
+      } else {
+        mobileMenu.style.transform = 'translateY(-100%)';
+        mobileMenu.style.opacity = '0';
+        mobileMenuBtn.innerHTML = '<i class="fas fa-bars text-lg"></i>';
+      }
+    });
+    
+    function closeMobileMenu() {
+      isMenuOpen = false;
+      mobileMenu.style.transform = 'translateY(-100%)';
+      mobileMenu.style.opacity = '0';
+      mobileMenuBtn.innerHTML = '<i class="fas fa-bars text-lg"></i>';
+    }
+    
+    // Form submission handler
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const originalText = submitBtn.innerHTML;
+      
+      // Get form values
+      const name = this.name.value;
+      const email = this.email.value;
+      const service = this.service.value;
+      const message = this.message.value;
+      const priceBeat = this.priceBeat.checked ? 'YES - I have a competing quote to beat' : 'No';
+      
+      // Create mailto link
+      const subject = `GolfTechnician Booking: ${service}`;
+      const body = `Name: ${name}\nEmail: ${email}\nService: ${service}\nPrice Beat Request: ${priceBeat}\n\nMessage:\n${message}\n\n---\nSent from GolfTechnician website`;
+      
+      // Show loading state
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Opening Email...';
+      submitBtn.disabled = true;
+      
+      // Open email client immediately (no delay)
+      window.location.href = `mailto:9holegolfandaccessories@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      
+      // Reset button after a short delay
+      setTimeout(() => {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        // Optional: Show success message
+        alert('Your email client should open. If it doesn\'t, please email us directly at 9holegolfandaccessories@gmail.com');
+      }, 2000);
+    });
+    
+    // Add scroll animation to elements
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+        }
+      });
+    }, observerOptions);
+    
+    // Observe all sections
+    document.querySelectorAll('section').forEach(section => {
+      observer.observe(section);
+    });
+    
+    // Simple form validation
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        const email = this.email.value;
+        if (email && !email.includes('@')) {
+          alert('Please enter a valid email address');
+          e.preventDefault();
+          return false;
+        }
+      });
+    }
+    
+    // Add smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
   </script>
 </body>
 </html>
